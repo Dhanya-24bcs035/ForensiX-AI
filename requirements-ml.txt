@@ -1,0 +1,4 @@
+# Install AFTER choosing the right PyTorch build (see README step 3):
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   GPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+-r backend/requirements.txt

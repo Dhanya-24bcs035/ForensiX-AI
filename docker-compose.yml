@@ -1,0 +1,25 @@
+# Note: written but not executed in the authoring environment (no Docker there).
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: forensix
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      CORS_ORIGINS: http://localhost:8080
+      MODEL_CHECKPOINT: deep_learning/checkpoints/main/best.pt
+    volumes:
+      - ./deep_learning/checkpoints:/srv/deep_learning/checkpoints:ro
+      - backend_storage:/srv/backend/storage
+      - ./reports:/srv/reports
+    depends_on: [mongo]
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  mongo_data:
+  backend_storage:
